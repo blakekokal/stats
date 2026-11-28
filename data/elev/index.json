@@ -1573,5 +1573,20 @@
    764
   ],
   "source": "USGS 3DEP"
+ },
+ "hiddencreek": {
+  "bounds": [
+   -97.319408,
+   32.524695,
+   -97.308705,
+   32.540732
+  ],
+  "minzoom": 16,
+  "maxzoom": 16,
+  "ft": [
+   670,
+   779
+  ],
+  "source": "USGS 3DEP"
  }
 }
