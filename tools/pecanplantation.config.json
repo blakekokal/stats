@@ -1,0 +1,23 @@
+{
+  "id": "pecanplantation",
+  "name": "Pecan Plantation Country Club",
+  "location": "Granbury, TX",
+  "par": [4, 5, 4, 4, 3, 5, 4, 3, 4, 4, 3, 5, 4, 3, 4, 4, 5, 4],
+  "hcp": [5, 3, 1, 9, 15, 7, 11, 13, 17, 12, 18, 8, 10, 16, 4, 14, 2, 6],
+  "_comment_tees": "Scorecard from GolfPass (2965); its pars match OpenStreetMap's hole tags (par 72). Its tee table (Back, Middle, Front, Forward) rates other lengths than the card's tees except Middle, which matches Gold/Black within 10 yards; the other tees have no rating.",
+  "_comment_drop": "Polygons containing these points are not part of the course.",
+  "drop": [],
+  "_comment_shift": "OSM outlines sit this many metres off the Esri imagery; every point is moved by it.",
+  "shift": {"east": 0, "north": 0},
+  "tees": [
+    {"name": "Gold", "rating": null, "slope": null, "yards": [394, 511, 383, 408, 167, 515, 394, 180, 399, 374, 179, 501, 385, 184, 362, 400, 533, 420]},
+    {"name": "Gold/Black", "rating": 71.4, "slope": 123, "yards": [394, 498, 373, 408, 156, 515, 386, 167, 399, 374, 166, 501, 373, 184, 362, 381, 533, 405]},
+    {"name": "Black", "rating": null, "slope": null, "yards": [387, 498, 373, 397, 156, 495, 386, 167, 389, 334, 166, 490, 373, 166, 350, 381, 519, 405]},
+    {"name": "Black/Blue", "rating": null, "slope": null, "yards": [387, 498, 366, 370, 156, 495, 360, 154, 389, 334, 142, 490, 361, 136, 350, 361, 519, 366]},
+    {"name": "Blue", "rating": null, "slope": null, "yards": [349, 440, 366, 370, 138, 453, 360, 154, 275, 307, 142, 470, 361, 136, 334, 361, 500, 366]},
+    {"name": "Blue/Silver", "rating": null, "slope": null, "yards": [349, 440, 349, 316, 138, 453, 308, 139, 275, 261, 127, 470, 330, 102, 334, 325, 500, 336]},
+    {"name": "Silver", "rating": null, "slope": null, "yards": [326, 406, 349, 316, 96, 423, 308, 139, 237, 261, 127, 403, 330, 102, 300, 325, 454, 336]},
+    {"name": "Green", "rating": null, "slope": null, "yards": [266, 376, 300, 296, 86, 393, 287, 88, 231, 218, 90, 369, 280, 91, 262, 277, 334, 293]},
+    {"name": "Red", "rating": null, "slope": null, "yards": [220, 325, 230, 230, 75, 325, 230, 80, 231, 180, 80, 325, 200, 85, 210, 190, 325, 200]}
+  ]
+}

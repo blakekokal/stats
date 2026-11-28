@@ -1558,5 +1558,20 @@
    723
   ],
   "source": "USGS 3DEP"
+ },
+ "pecanplantation": {
+  "bounds": [
+   -97.69278,
+   32.346293,
+   -97.675327,
+   32.368443
+  ],
+  "minzoom": 16,
+  "maxzoom": 16,
+  "ft": [
+   602,
+   764
+  ],
+  "source": "USGS 3DEP"
  }
 }
