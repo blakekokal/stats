@@ -158,6 +158,7 @@ export const COURSES = [
   { id: 'pecanplantation', name: 'Pecan Plantation Country Club', file: 'data/pecanplantation.json' },
   { id: 'hiddencreek', name: 'Hidden Creek Golf Club', file: 'data/hiddencreek.json' },
   { id: 'trophyclub', name: 'Trophy Club Country Club – Hogan', file: 'data/trophyclub.json' },
+  { id: 'walnutcreek', name: 'Walnut Creek Country Club – Pecan', file: 'data/walnutcreek.json' },
   { id: 'isabella-nina', name: 'Isabella Golf Course – Nina', file: 'data/isabella-nina.json', nines: 'isabella' },
   { id: 'isabella-pinta', name: 'Isabella Golf Course – Pinta', file: 'data/isabella-pinta.json', nines: 'isabella' },
   { id: 'isabella-santamaria', name: 'Isabella Golf Course – Santa Maria', file: 'data/isabella-santamaria.json', nines: 'isabella' },
