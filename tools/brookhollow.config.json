@@ -1,0 +1,20 @@
+{
+  "id": "brookhollow",
+  "name": "Brook Hollow Golf Club",
+  "location": "Dallas, TX",
+  "par": [4, 4, 4, 3, 5, 4, 4, 3, 4, 3, 4, 4, 4, 4, 5, 3, 4, 4],
+  "hcp": [3, 15, 7, 17, 1, 9, 5, 13, 11, 18, 4, 6, 16, 10, 2, 14, 12, 8],
+  "_comment_tees": "Scorecard from GolfPass (2862), par 70; OpenStreetMap's hole lines have no par tags. Its tee table (par 71, other tee names and lengths) is an older card, so no ratings are given.",
+  "_comment_drop": "Polygons containing these points are not part of the course.",
+  "drop": [],
+  "_comment_shift": "OSM outlines sit this many metres off the Esri imagery; every point is moved by it.",
+  "shift": {"east": 0, "north": 0},
+  "tees": [
+    {"name": "Tillinghast", "rating": null, "slope": null, "yards": [490, 358, 463, 171, 583, 451, 494, 196, 363, 152, 455, 491, 359, 363, 610, 233, 431, 424]},
+    {"name": "I", "rating": null, "slope": null, "yards": [458, 358, 422, 171, 583, 428, 472, 196, 363, 152, 455, 466, 359, 363, 574, 233, 431, 424]},
+    {"name": "II", "rating": null, "slope": null, "yards": [442, 334, 392, 152, 554, 399, 445, 169, 347, 144, 431, 442, 345, 344, 508, 208, 373, 395]},
+    {"name": "III", "rating": null, "slope": null, "yards": [355, 322, 378, 144, 542, 383, 431, 148, 336, 133, 415, 383, 331, 334, 498, 194, 361, 381]},
+    {"name": "IV", "rating": null, "slope": null, "yards": [347, 287, 341, 136, 521, 353, 366, 124, 325, 121, 381, 349, 299, 310, 428, 168, 351, 356]},
+    {"name": "V", "rating": null, "slope": null, "yards": [299, 228, 303, 115, 486, 289, 360, 106, 254, 102, 354, 341, 247, 260, 378, 143, 306, 319]}
+  ]
+}
