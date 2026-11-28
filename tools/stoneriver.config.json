@@ -1,0 +1,17 @@
+{
+  "id": "stoneriver",
+  "name": "Stone River Golf Club",
+  "location": "Royse City, TX",
+  "par": [4, 4, 3, 5, 3, 4, 4, 4, 4, 4, 3, 4, 4, 5, 4, 5, 3, 5],
+  "hcp": [5, 13, 15, 17, 11, 3, 7, 9, 1, 4, 16, 12, 6, 8, 18, 2, 10, 14],
+  "_comment_tees": "Scorecard from GolfPass (22808; formerly Aaki Ranch); its pars match OpenStreetMap's hole tags (par 72). Ratings as its tee table gives them (Red's is likely the women's: the table doesn't say).",
+  "_comment_drop": "Polygons containing these points are not part of the course.",
+  "drop": [],
+  "_comment_shift": "OSM outlines sit this many metres off the Esri imagery (green fit: no bunkers); every point is moved by it.",
+  "shift": {"east": -1.8, "north": 0.5},
+  "tees": [
+    {"name": "Blue", "rating": 69.4, "slope": 114, "yards": [366, 318, 156, 510, 215, 405, 390, 366, 380, 415, 140, 343, 356, 541, 288, 590, 173, 480]},
+    {"name": "White", "rating": 68.0, "slope": 110, "yards": [337, 301, 122, 485, 175, 365, 360, 326, 357, 395, 123, 324, 310, 501, 271, 513, 143, 465]},
+    {"name": "Red", "rating": 68.4, "slope": 113, "yards": [302, 236, 97, 425, 150, 313, 321, 236, 316, 340, 104, 280, 263, 440, 228, 448, 115, 400]}
+  ]
+}
