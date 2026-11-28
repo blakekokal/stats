@@ -1513,5 +1513,35 @@
    448
   ],
   "source": "USGS 3DEP"
+ },
+ "stonebridgehills-chisholm": {
+  "bounds": [
+   -96.693428,
+   33.178277,
+   -96.675644,
+   33.192611
+  ],
+  "minzoom": 16,
+  "maxzoom": 16,
+  "ft": [
+   626,
+   735
+  ],
+  "source": "USGS 3DEP"
+ },
+ "stonebridgehills-cimarron": {
+  "bounds": [
+   -96.694869,
+   33.174775,
+   -96.682685,
+   33.188325
+  ],
+  "minzoom": 16,
+  "maxzoom": 16,
+  "ft": [
+   628,
+   735
+  ],
+  "source": "USGS 3DEP"
  }
 }

@@ -1,0 +1,111 @@
+{
+ "id": "stonebridgehills-cimarron",
+ "name": "Stonebridge Ranch Country Club – Hills Cimarron",
+ "location": "McKinney, TX",
+ "par": [
+  4,
+  3,
+  4,
+  5,
+  4,
+  3,
+  5,
+  4,
+  4
+ ],
+ "hcp": [
+  5,
+  13,
+  15,
+  9,
+  3,
+  17,
+  1,
+  7,
+  11
+ ],
+ "shift": {},
+ "drop": [],
+ "tees": [
+  {
+   "name": "Black",
+   "rating": null,
+   "slope": null,
+   "yards": [
+    398,
+    175,
+    387,
+    580,
+    452,
+    188,
+    543,
+    312,
+    476
+   ]
+  },
+  {
+   "name": "Blue",
+   "rating": null,
+   "slope": null,
+   "yards": [
+    383,
+    157,
+    364,
+    543,
+    438,
+    172,
+    527,
+    296,
+    446
+   ]
+  },
+  {
+   "name": "White",
+   "rating": null,
+   "slope": null,
+   "yards": [
+    354,
+    145,
+    332,
+    523,
+    391,
+    155,
+    510,
+    281,
+    405
+   ]
+  },
+  {
+   "name": "Gold",
+   "rating": null,
+   "slope": null,
+   "yards": [
+    333,
+    118,
+    299,
+    494,
+    371,
+    132,
+    453,
+    244,
+    383
+   ]
+  },
+  {
+   "name": "Green",
+   "rating": null,
+   "slope": null,
+   "yards": [
+    302,
+    77,
+    270,
+    441,
+    328,
+    118,
+    384,
+    203,
+    351
+   ]
+  }
+ ]
+}
