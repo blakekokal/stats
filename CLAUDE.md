@@ -168,7 +168,8 @@ Chisholm nine, 10-18 Cimarron: built as two nines; Saddleback isn't mapped). Sou
 boundary ways, widened round #9's tee). Pecan Plantation (Granbury). Hidden Creek (Burleson; only 6 greens in OSM: 12 grown from the
 imagery, fairways, tees and 19 bunkers from it too). Trophy Club Hogan (two boundary relations joined; #18 added
 round the lake to a green grown from the imagery; Whitworth not mapped hole by hole). Westridge (McKinney): OSM has
-only its back nine's hole lines (GolfPass 22740 has the card). Halbert National (Granbury): OSM has it
+only its back nine's hole lines (GolfPass 22740 has the card). Walnut Creek Pecan (Mansfield; only hole lines in OSM:
+greens, fairways, tees and bunkers from dormant imagery, approximate; Oak has only 4 holes mapped). Halbert National (Granbury): OSM has it
 complete, but there's no card yet (it isn't De Cordova Bend renamed: par 72, ~7,500 yards). Ridglea South (Fort Worth; imagery mid-rebuild, OSM matches the new
 shapes). Bent Tree (Dallas): imagery mid-renovation (bare fairways, drained lakes): not built until it's updated. Shady Valley (Arlington): OSM's back nine is par 35 in an order that doesn't fit GolfPass's par-71 card; needs the club's card.
 

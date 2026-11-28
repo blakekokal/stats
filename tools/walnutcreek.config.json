@@ -1,0 +1,21 @@
+{
+  "id": "walnutcreek",
+  "name": "Walnut Creek Country Club – Pecan",
+  "location": "Mansfield, TX",
+  "par": [5, 4, 4, 3, 4, 4, 4, 3, 4, 4, 4, 4, 3, 4, 4, 3, 4, 5],
+  "hcp": [17, 9, 1, 15, 5, 13, 7, 11, 3, 10, 6, 16, 12, 2, 8, 14, 4, 18],
+  "_comment_tees": "Scorecard from GolfPass (3133, Pecan at Walnut Creek Country Club), par 70; OpenStreetMap's hole lines have no par tags. Ratings matched by total yards: White's is the men's, Red's the women's; the others' lengths differ from the tee table's.",
+  "_comment_drop": "Polygons containing these points are not part of the course.",
+  "drop": [],
+  "_comment_shift": "OSM outlines sit this many metres off the Esri imagery; every point is moved by it.",
+  "shift": {"east": 0, "north": 0},
+  "tees": [
+    {"name": "Gold", "rating": null, "slope": null, "yards": [457, 391, 434, 153, 373, 339, 381, 200, 404, 432, 446, 366, 213, 445, 450, 191, 412, 531]},
+    {"name": "Blue", "rating": null, "slope": null, "yards": [448, 367, 415, 141, 352, 318, 375, 169, 388, 414, 437, 346, 197, 418, 402, 186, 398, 496]},
+    {"name": "Blue/White", "rating": null, "slope": null, "yards": [448, 367, 380, 141, 352, 318, 356, 169, 355, 394, 428, 346, 182, 365, 391, 186, 374, 496]},
+    {"name": "White", "rating": 69.0, "slope": 124, "yards": [433, 344, 380, 122, 310, 292, 356, 146, 355, 394, 428, 330, 182, 365, 391, 176, 374, 478]},
+    {"name": "White/Red", "rating": null, "slope": null, "yards": [433, 344, 353, 122, 310, 292, 304, 146, 355, 343, 428, 330, 152, 365, 305, 159, 324, 392]},
+    {"name": "Red", "rating": 71.8, "slope": 128, "yards": [410, 324, 353, 107, 288, 259, 304, 124, 328, 343, 407, 319, 152, 301, 305, 159, 324, 392]},
+    {"name": "Green", "rating": null, "slope": null, "yards": [316, 220, 219, 80, 208, 176, 184, 85, 221, 260, 243, 200, 96, 226, 222, 98, 229, 336]}
+  ]
+}

@@ -1603,5 +1603,20 @@
    690
   ],
   "source": "USGS 3DEP"
+ },
+ "walnutcreek": {
+  "bounds": [
+   -97.129049,
+   32.575284,
+   -97.11699,
+   32.597677
+  ],
+  "minzoom": 16,
+  "maxzoom": 16,
+  "ft": [
+   546,
+   654
+  ],
+  "source": "USGS 3DEP"
  }
 }
