@@ -1498,5 +1498,20 @@
    458
   ],
   "source": "USGS 3DEP"
+ },
+ "trinityforest": {
+  "bounds": [
+   -96.726066,
+   32.703392,
+   -96.707534,
+   32.713285
+  ],
+  "minzoom": 16,
+  "maxzoom": 16,
+  "ft": [
+   378,
+   448
+  ],
+  "source": "USGS 3DEP"
  }
 }

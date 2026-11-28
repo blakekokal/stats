@@ -162,7 +162,8 @@ widened in `osm_to_geom.py`). Canyon Creek (Richardson; OSM predates the 2023 re
 bunkers swapped for the imagery's; card is the new par 72). Woodhaven (Fort Worth) is closed (2022): not built.
 Stewart Peninsula (The Colony;
 9 holes; greens drawn generously). Gentle Creek (Prosper). Frisco Lakes (Frisco). Las Colinas CC (Irving; fairways from the imagery). Harbor Lakes (Granbury; tan sand: shift fitted to the greens). Stone River (Royse City; no fairways in OSM: traced from the imagery; no bunkers on the course). Country View (Lancaster; only holes and greens in OSM: tees and fairways from dormant winter imagery). Brook Hollow (Dallas; OSM's
-greens off: all 18 grown from the imagery, tees and 100 bunkers from it too). Ridglea South (Fort Worth; imagery mid-rebuild, OSM matches the new
+greens off: all 18 grown from the imagery, tees and 100 bunkers from it too). Trinity Forest (Dallas; GolfPass has the
+nines swapped; OSM 6.5 m off the imagery, judged by eye). Ridglea South (Fort Worth; imagery mid-rebuild, OSM matches the new
 shapes). Bent Tree (Dallas): imagery mid-renovation (bare fairways, drained lakes): not built until it's updated. Shady Valley (Arlington): OSM's back nine is par 35 in an order that doesn't fit GolfPass's par-71 card; needs the club's card.
 
 Skipped for now: Meadowbrook (Fort Worth; rebuilt and rerouted in 2023-25: OSM has the old holes, without #6-#7),
