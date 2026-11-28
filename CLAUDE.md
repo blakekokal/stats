@@ -165,7 +165,8 @@ Stewart Peninsula (The Colony;
 greens off: all 18 grown from the imagery, tees and 100 bunkers from it too). Trinity Forest (Dallas; GolfPass has the
 nines swapped; OSM 6.5 m off the imagery, judged by eye). Stonebridge Ranch Hills (McKinney; OSM's 1-9 are the
 Chisholm nine, 10-18 Cimarron: built as two nines; Saddleback isn't mapped). Southern Oaks (Burleson; three
-boundary ways, widened round #9's tee). Ridglea South (Fort Worth; imagery mid-rebuild, OSM matches the new
+boundary ways, widened round #9's tee). Pecan Plantation (Granbury). Halbert National (Granbury): OSM has it
+complete, but there's no card yet (it isn't De Cordova Bend renamed: par 72, ~7,500 yards). Ridglea South (Fort Worth; imagery mid-rebuild, OSM matches the new
 shapes). Bent Tree (Dallas): imagery mid-renovation (bare fairways, drained lakes): not built until it's updated. Shady Valley (Arlington): OSM's back nine is par 35 in an order that doesn't fit GolfPass's par-71 card; needs the club's card.
 
 Skipped for now: Meadowbrook (Fort Worth; rebuilt and rerouted in 2023-25: OSM has the old holes, without #6-#7),
@@ -179,3 +180,8 @@ from OSM; OSM numbers Pinta 10-18, so `tools/isabella/course.py` names each nine
 Mapped with gaps (better from a book, or fill the gaps from the imagery):
 - Dallas Athletic Club Gold: OSM's #16-#18 don't match GolfPass's card, which TXGA's Dec 2024 yardages
   confirm (see `tools/dac/README.md`); needs the club's course map (Blue is live)
+- The Lakes at Castle Hills (Lewisville; private, GolfPass 3100, par 72): OSM has greens, tees, fairways and
+  bunkers but no hole lines or numbers. Routing by the card's yards fixes the green order (four practice greens
+  by the range), but in the north-east (#4-#8) the tees and fairways fit more than one routing; needs the club's
+  course map
+- Stonebridge Ranch Hills – Saddleback (the third nine; Chisholm and Cimarron are live): not in OSM
