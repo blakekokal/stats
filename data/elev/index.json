@@ -1543,5 +1543,20 @@
    735
   ],
   "source": "USGS 3DEP"
+ },
+ "southernoaks": {
+  "bounds": [
+   -97.305304,
+   32.545646,
+   -97.283406,
+   32.561767
+  ],
+  "minzoom": 16,
+  "maxzoom": 16,
+  "ft": [
+   632,
+   723
+  ],
+  "source": "USGS 3DEP"
  }
 }

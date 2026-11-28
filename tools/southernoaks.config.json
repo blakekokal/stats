@@ -1,0 +1,19 @@
+{
+  "id": "southernoaks",
+  "name": "Southern Oaks Golf Club",
+  "location": "Burleson, TX",
+  "par": [5, 4, 3, 4, 4, 3, 4, 4, 5, 4, 5, 3, 4, 4, 5, 4, 3, 4],
+  "hcp": [9, 3, 11, 7, 13, 1, 15, 5, 17, 4, 14, 18, 10, 6, 16, 2, 12, 8],
+  "_comment_tees": "Scorecard from GolfPass (2802, Southern Oaks Golf & Tennis Club); its pars match OpenStreetMap's hole tags (par 72). Ratings matched by total yards (White's length is 140 yards off the tee table's, so none); Red's is the women's.",
+  "_comment_drop": "Polygons containing these points are not part of the course: two OSM bunkers on grass.",
+  "drop": [[32.557415, -97.285402, "bunker"], [32.557352, -97.285271, "bunker"]],
+  "_comment_shift": "OSM outlines sit this many metres off the Esri imagery (bunker and green fits agree); every point is moved by it.",
+  "shift": {"east": -0.4, "north": 1.2},
+  "tees": [
+    {"name": "Green", "rating": 76.0, "slope": 135, "yards": [521, 391, 181, 427, 410, 205, 356, 474, 499, 446, 582, 175, 413, 458, 556, 441, 245, 485]},
+    {"name": "Black", "rating": 74.4, "slope": 131, "yards": [516, 376, 172, 415, 404, 196, 333, 463, 489, 432, 553, 159, 385, 422, 523, 436, 220, 445]},
+    {"name": "White", "rating": null, "slope": null, "yards": [510, 360, 153, 385, 375, 180, 322, 350, 479, 402, 521, 147, 351, 383, 509, 369, 175, 420]},
+    {"name": "Gold", "rating": null, "slope": null, "yards": [440, 280, 142, 380, 370, 130, 310, 330, 393, 362, 450, 142, 315, 328, 460, 365, 145, 375]},
+    {"name": "Red", "rating": 72.6, "slope": 127, "yards": [425, 275, 126, 310, 292, 120, 301, 325, 379, 318, 445, 112, 311, 323, 456, 305, 132, 308]}
+  ]
+}
