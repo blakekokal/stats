@@ -681,6 +681,7 @@ export function renderLogin(view) {
 // ---------- what's new ----------
 
 const CHANGES = [
+  ['1.80.0', ['New course: Stonebridge Ranch Country Club – Hills, Chisholm and Cimarron nines (McKinney)']],
   ['1.79.0', ['New course: Trinity Forest Golf Club (Dallas)']],
   ['1.78.0', ['New course: Brook Hollow Golf Club (Dallas)']],
   ['1.77.0', ['New course: Country View Golf Club (Lancaster)']],
