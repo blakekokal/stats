@@ -1,0 +1,20 @@
+{
+  "id": "trinityforest",
+  "name": "Trinity Forest Golf Club",
+  "location": "Dallas, TX",
+  "par": [5, 3, 4, 4, 4, 4, 5, 3, 4, 4, 5, 3, 4, 5, 4, 4, 3, 4],
+  "hcp": [10, 14, 12, 4, 16, 8, 6, 18, 2, 11, 7, 17, 1, 3, 9, 13, 15, 5],
+  "_comment_tees": "Scorecard from GolfPass (35906) with its nines swapped back: the club's #1 is the short par 5, #9 the 505-yard par 4, #14 the 630-yard par 5 and #18 a par 4, as in OpenStreetMap. The card is par 72 (OSM tags #11 par 4, as the Byron Nelson played it at par 71). Men's ratings for the tee table's Blue, White and Red, whose lengths are within 30 yards of the card's.",
+  "_comment_drop": "Polygons containing these points are not part of the course: twenty small OSM bunkers in the native grass, with no sand.",
+  "drop": [[32.705301, -96.721769, "bunker"], [32.705343, -96.721862, "bunker"], [32.705164, -96.721962, "bunker"], [32.705267, -96.721999, "bunker"], [32.705229, -96.72212, "bunker"], [32.705088, -96.722064, "bunker"], [32.705022, -96.722088, "bunker"], [32.706443, -96.722495, "bunker"], [32.706669, -96.722449, "bunker"], [32.707282, -96.722824, "bunker"], [32.706931, -96.722113, "bunker"], [32.706914, -96.722239, "bunker"], [32.706882, -96.722319, "bunker"], [32.706957, -96.722352, "bunker"], [32.707488, -96.722864, "bunker"], [32.707714, -96.722877, "bunker"], [32.708141, -96.723149, "bunker"], [32.708087, -96.723163, "bunker"], [32.70629, -96.721714, "bunker"], [32.706595, -96.720132, "bunker"]],
+  "_comment_shift": "OSM outlines sit this many metres off the Esri imagery (judged by eye on greens and bunkers: the tan sand defeats the bunker fit); every point is moved by it.",
+  "shift": {"east": 2, "north": 6.5},
+  "tees": [
+    {"name": "Plates", "rating": null, "slope": null, "yards": [554, 241, 412, 443, 315, 420, 570, 160, 505, 420, 596, 250, 515, 630, 440, 429, 215, 502]},
+    {"name": "Blue", "rating": 74.8, "slope": 132, "yards": [539, 205, 385, 424, 287, 420, 555, 138, 467, 400, 537, 205, 458, 592, 422, 390, 200, 485]},
+    {"name": "White/Blue", "rating": null, "slope": null, "yards": [539, 175, 385, 409, 287, 373, 555, 138, 467, 400, 537, 205, 449, 592, 412, 390, 164, 434]},
+    {"name": "White", "rating": 71.8, "slope": 129, "yards": [516, 175, 349, 409, 265, 373, 514, 110, 452, 359, 500, 164, 449, 565, 412, 366, 164, 434]},
+    {"name": "Red/White", "rating": null, "slope": null, "yards": [516, 153, 349, 409, 250, 320, 514, 110, 431, 359, 500, 138, 403, 546, 387, 366, 164, 390]},
+    {"name": "Red", "rating": 69.2, "slope": 119, "yards": [497, 153, 306, 303, 250, 320, 425, 75, 431, 347, 450, 138, 403, 546, 387, 346, 135, 390]}
+  ]
+}

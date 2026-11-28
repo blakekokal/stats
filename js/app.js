@@ -151,6 +151,7 @@ export const COURSES = [
   { id: 'stoneriver', name: 'Stone River Golf Club', file: 'data/stoneriver.json' },
   { id: 'countryview', name: 'Country View Golf Club', file: 'data/countryview.json' },
   { id: 'brookhollow', name: 'Brook Hollow Golf Club', file: 'data/brookhollow.json' },
+  { id: 'trinityforest', name: 'Trinity Forest Golf Club', file: 'data/trinityforest.json' },
   { id: 'isabella-nina', name: 'Isabella Golf Course – Nina', file: 'data/isabella-nina.json', nines: 'isabella' },
   { id: 'isabella-pinta', name: 'Isabella Golf Course – Pinta', file: 'data/isabella-pinta.json', nines: 'isabella' },
   { id: 'isabella-santamaria', name: 'Isabella Golf Course – Santa Maria', file: 'data/isabella-santamaria.json', nines: 'isabella' },
