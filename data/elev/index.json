@@ -1468,5 +1468,20 @@
    563
   ],
   "source": "USGS 3DEP"
+ },
+ "countryview": {
+  "bounds": [
+   -96.773064,
+   32.571761,
+   -96.756917,
+   32.585703
+  ],
+  "minzoom": 16,
+  "maxzoom": 16,
+  "ft": [
+   444,
+   543
+  ],
+  "source": "USGS 3DEP"
  }
 }

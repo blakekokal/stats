@@ -1,0 +1,19 @@
+{
+  "id": "countryview",
+  "name": "Country View Golf Club",
+  "location": "Lancaster, TX",
+  "par": [4, 4, 4, 5, 4, 3, 4, 3, 4, 4, 4, 4, 5, 3, 4, 3, 4, 4],
+  "hcp": [6, 2, 7, 16, 12, 14, 3, 17, 15, 8, 4, 13, 18, 11, 9, 10, 1, 5],
+  "_comment_tees": "Scorecard from GolfPass (3088), par 70; OpenStreetMap's hole lines have no par tags (bar #8). Men's ratings; Red's is the women's.",
+  "_comment_drop": "Polygons containing these points are not part of the course.",
+  "drop": [],
+  "_comment_shift": "OSM outlines sit this many metres off the Esri imagery; every point is moved by it.",
+  "shift": {"east": 0, "north": 0},
+  "tees": [
+    {"name": "Black", "rating": 70.5, "slope": 126, "yards": [396, 402, 349, 532, 385, 181, 431, 155, 400, 372, 484, 310, 474, 184, 325, 150, 434, 425]},
+    {"name": "Blue", "rating": 69.2, "slope": 122, "yards": [363, 361, 320, 491, 348, 152, 403, 140, 377, 331, 393, 302, 435, 155, 295, 145, 409, 386]},
+    {"name": "White", "rating": 67.4, "slope": 111, "yards": [334, 310, 299, 468, 315, 125, 380, 120, 346, 289, 366, 276, 393, 130, 255, 130, 409, 352]},
+    {"name": "Gold", "rating": 65.6, "slope": 106, "yards": [318, 303, 275, 423, 285, 112, 327, 105, 309, 265, 364, 270, 351, 125, 235, 115, 357, 318]},
+    {"name": "Red", "rating": 67.7, "slope": 116, "yards": [310, 272, 275, 408, 275, 100, 334, 100, 309, 249, 322, 264, 351, 95, 232, 115, 357, 318]}
+  ]
+}
