@@ -1588,5 +1588,20 @@
    779
   ],
   "source": "USGS 3DEP"
+ },
+ "trophyclub": {
+  "bounds": [
+   -97.204729,
+   32.990936,
+   -97.169951,
+   33.007149
+  ],
+  "minzoom": 16,
+  "maxzoom": 16,
+  "ft": [
+   543,
+   690
+  ],
+  "source": "USGS 3DEP"
  }
 }
