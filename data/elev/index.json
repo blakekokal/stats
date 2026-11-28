@@ -1438,5 +1438,20 @@
    551
   ],
   "source": "USGS 3DEP"
+ },
+ "harborlakes": {
+  "bounds": [
+   -97.772365,
+   32.417393,
+   -97.757256,
+   32.439376
+  ],
+  "minzoom": 16,
+  "maxzoom": 16,
+  "ft": [
+   692,
+   814
+  ],
+  "source": "USGS 3DEP"
  }
 }

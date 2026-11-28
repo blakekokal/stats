@@ -1,0 +1,19 @@
+{
+  "id": "harborlakes",
+  "name": "Harbor Lakes Golf Club",
+  "location": "Granbury, TX",
+  "par": [4, 5, 4, 3, 5, 4, 4, 3, 4, 4, 5, 3, 4, 5, 3, 4, 4, 4],
+  "hcp": [10, 4, 12, 8, 6, 18, 2, 16, 14, 7, 5, 13, 17, 1, 9, 15, 3, 11],
+  "_comment_tees": "Scorecard from GolfPass (14923); its pars match OpenStreetMap's hole tags (par 72). Men's ratings, matched by total yards.",
+  "_comment_drop": "Polygons containing these points are not part of the course: four OSM bunkers on grass.",
+  "drop": [[32.427647, -97.765834, "bunker"], [32.419121, -97.768324, "bunker"], [32.41946, -97.768717, "bunker"], [32.425589, -97.764899, "bunker"]],
+  "_comment_shift": "OSM outlines sit this many metres off the Esri imagery (fitted to the greens: its tan sand is too dull for the bunker fit); every point is moved by it.",
+  "shift": {"east": -1.3, "north": 1.5},
+  "tees": [
+    {"name": "Gold", "rating": 73.5, "slope": 130, "yards": [391, 577, 401, 210, 551, 350, 430, 151, 385, 420, 570, 190, 380, 554, 207, 385, 425, 350]},
+    {"name": "Black", "rating": 71.4, "slope": 128, "yards": [372, 565, 360, 180, 526, 325, 392, 138, 365, 390, 535, 165, 355, 525, 175, 340, 400, 340]},
+    {"name": "Black/Silver", "rating": null, "slope": null, "yards": [372, 521, 360, 148, 486, 325, 345, 126, 365, 390, 490, 135, 355, 485, 145, 340, 360, 340]},
+    {"name": "Silver", "rating": 68.3, "slope": 116, "yards": [321, 521, 323, 148, 486, 290, 345, 126, 320, 355, 490, 135, 325, 485, 145, 310, 360, 305]},
+    {"name": "Blue", "rating": 65.7, "slope": 110, "yards": [290, 481, 283, 112, 451, 270, 305, 95, 283, 318, 470, 105, 290, 450, 110, 260, 305, 270]}
+  ]
+}
