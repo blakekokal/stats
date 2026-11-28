@@ -1,0 +1,111 @@
+{
+ "id": "stonebridgehills-chisholm",
+ "name": "Stonebridge Ranch Country Club – Hills Chisholm",
+ "location": "McKinney, TX",
+ "par": [
+  4,
+  3,
+  5,
+  4,
+  4,
+  4,
+  5,
+  3,
+  4
+ ],
+ "hcp": [
+  2,
+  14,
+  10,
+  6,
+  8,
+  16,
+  4,
+  18,
+  12
+ ],
+ "shift": {},
+ "drop": [],
+ "tees": [
+  {
+   "name": "Black",
+   "rating": null,
+   "slope": null,
+   "yards": [
+    410,
+    211,
+    510,
+    429,
+    451,
+    388,
+    570,
+    168,
+    441
+   ]
+  },
+  {
+   "name": "Blue",
+   "rating": null,
+   "slope": null,
+   "yards": [
+    382,
+    181,
+    495,
+    394,
+    420,
+    369,
+    528,
+    160,
+    423
+   ]
+  },
+  {
+   "name": "White",
+   "rating": null,
+   "slope": null,
+   "yards": [
+    357,
+    173,
+    471,
+    365,
+    387,
+    340,
+    509,
+    147,
+    396
+   ]
+  },
+  {
+   "name": "Gold",
+   "rating": null,
+   "slope": null,
+   "yards": [
+    318,
+    141,
+    429,
+    346,
+    362,
+    302,
+    476,
+    130,
+    328
+   ]
+  },
+  {
+   "name": "Green",
+   "rating": null,
+   "slope": null,
+   "yards": [
+    289,
+    133,
+    412,
+    294,
+    297,
+    256,
+    432,
+    112,
+    309
+   ]
+  }
+ ]
+}
