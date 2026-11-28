@@ -1,0 +1,19 @@
+{
+  "id": "hiddencreek",
+  "name": "Hidden Creek Golf Club",
+  "location": "Burleson, TX",
+  "par": [5, 4, 4, 3, 4, 5, 4, 3, 4, 4, 3, 4, 4, 5, 3, 4, 5, 4],
+  "hcp": [3, 11, 15, 17, 9, 5, 1, 13, 7, 10, 16, 12, 8, 4, 18, 14, 6, 2],
+  "_comment_tees": "Scorecard from GolfPass (2801); its pars match OpenStreetMap's hole tags (par 72). Ratings as its tee table gives them (it marks no women's tee; Silver has none).",
+  "_comment_drop": "Polygons containing these points are not part of the course.",
+  "drop": [],
+  "_comment_shift": "OSM outlines sit this many metres off the Esri imagery; every point is moved by it.",
+  "shift": {"east": 0, "north": 0},
+  "tees": [
+    {"name": "Black", "rating": 74.2, "slope": 130, "yards": [567, 445, 402, 183, 398, 506, 448, 187, 415, 409, 160, 404, 425, 545, 141, 371, 571, 447]},
+    {"name": "Blue", "rating": 72.2, "slope": 123, "yards": [535, 403, 376, 154, 370, 481, 421, 165, 382, 383, 142, 384, 400, 526, 125, 344, 548, 424]},
+    {"name": "White", "rating": 69.3, "slope": 114, "yards": [493, 332, 313, 133, 344, 432, 380, 144, 369, 341, 124, 357, 370, 502, 115, 303, 501, 390]},
+    {"name": "Silver", "rating": null, "slope": null, "yards": [481, 329, 302, 127, 334, 414, 355, 135, 348, 336, 108, 303, 358, 454, 100, 277, 466, 378]},
+    {"name": "Red", "rating": 71.2, "slope": 124, "yards": [463, 293, 284, 122, 314, 400, 351, 115, 345, 303, 105, 299, 329, 399, 83, 253, 462, 352]}
+  ]
+}

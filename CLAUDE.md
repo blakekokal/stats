@@ -165,7 +165,8 @@ Stewart Peninsula (The Colony;
 greens off: all 18 grown from the imagery, tees and 100 bunkers from it too). Trinity Forest (Dallas; GolfPass has the
 nines swapped; OSM 6.5 m off the imagery, judged by eye). Stonebridge Ranch Hills (McKinney; OSM's 1-9 are the
 Chisholm nine, 10-18 Cimarron: built as two nines; Saddleback isn't mapped). Southern Oaks (Burleson; three
-boundary ways, widened round #9's tee). Pecan Plantation (Granbury). Halbert National (Granbury): OSM has it
+boundary ways, widened round #9's tee). Pecan Plantation (Granbury). Hidden Creek (Burleson; only 6 greens in OSM: 12 grown from the
+imagery, fairways, tees and 19 bunkers from it too). Halbert National (Granbury): OSM has it
 complete, but there's no card yet (it isn't De Cordova Bend renamed: par 72, ~7,500 yards). Ridglea South (Fort Worth; imagery mid-rebuild, OSM matches the new
 shapes). Bent Tree (Dallas): imagery mid-renovation (bare fairways, drained lakes): not built until it's updated. Shady Valley (Arlington): OSM's back nine is par 35 in an order that doesn't fit GolfPass's par-71 card; needs the club's card.
 

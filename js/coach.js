@@ -681,6 +681,7 @@ export function renderLogin(view) {
 // ---------- what's new ----------
 
 const CHANGES = [
+  ['1.83.0', ['New course: Hidden Creek Golf Club (Burleson)']],
   ['1.82.0', ['New course: Pecan Plantation Country Club (Granbury)']],
   ['1.81.0', ['New course: Southern Oaks Golf Club (Burleson)']],
   ['1.80.0', ['New course: Stonebridge Ranch Country Club – Hills, Chisholm and Cimarron nines (McKinney)']],
