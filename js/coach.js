@@ -681,6 +681,7 @@ export function renderLogin(view) {
 // ---------- what's new ----------
 
 const CHANGES = [
+  ['1.78.0', ['New course: Brook Hollow Golf Club (Dallas)']],
   ['1.77.0', ['New course: Country View Golf Club (Lancaster)']],
   ['1.76.0', ['New course: Stone River Golf Club (Royse City)']],
   ['1.75.0', ['New course: Harbor Lakes Golf Club (Granbury)']],

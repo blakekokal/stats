@@ -1483,5 +1483,20 @@
    543
   ],
   "source": "USGS 3DEP"
+ },
+ "brookhollow": {
+  "bounds": [
+   -96.873057,
+   32.825574,
+   -96.861121,
+   32.836222
+  ],
+  "minzoom": 16,
+  "maxzoom": 16,
+  "ft": [
+   392,
+   458
+  ],
+  "source": "USGS 3DEP"
  }
 }
