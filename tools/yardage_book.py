@@ -67,10 +67,14 @@ def hole_page(page):
     else:  # a par 3: no rings, but the tee's dot is "N yd to green" from the pin, straight
         dot = [ctr(d['rect']) for d in dr if d['type'] == 'f' and d.get('fill') and near(d['fill'], dark) and len(d['items']) == 4 and d['rect'].y0 > 200
                and any(e['type'] in ('s', 'fs') and e.get('color') and near(e['color'], dark) and e['rect'].width > 4 and e['rect'].contains(d['rect']) for e in dr)]
-        yd = int(re.search(r'(\d+) yd to green', page.get_text()).group(1))
+        m = re.search(r'(\d+) yd to green', page.get_text())
+        if m: yd = int(m.group(1))
+        else:  # a folded book's green page is elsewhere: the tee's own label, beside its dot
+            yd = int(min((w for w in page.get_text('words') if re.fullmatch(r'\d{2,3}', w[4]) and abs((w[1] + w[3]) / 2 - dot[0][1]) < 5),
+                         key=lambda w: abs((w[0] + w[2]) / 2 - dot[0][0]))[4])
         s = math.dist(dot[0], (cx, cy)) / yd
     # north arrow: a dark circle, a line and a filled triangle at the north end
-    circ = [d for d in dr if d['type'] == 's' and d.get('color') and near(d['color'], dark) and len(d['items']) == 4 and all(i[0] == 'c' for i in d['items'])]
+    circ = [d for d in dr if d['type'] in ('s', 'fs') and d.get('color') and near(d['color'], dark) and len(d['items']) == 4 and all(i[0] == 'c' for i in d['items']) and d['rect'].width > 10]
     tri = [d for d in dr if d['type'] == 'f' and d.get('fill') and near(d['fill'], dark) and len(d['items']) == 3]
     c = circ[0]['rect']; ax, ay = (c.x0 + c.x1) / 2, (c.y0 + c.y1) / 2
     t = min(tri, key=lambda d: math.dist(((d['rect'].x0 + d['rect'].x1) / 2, (d['rect'].y0 + d['rect'].y1) / 2), (ax, ay)))
@@ -107,7 +111,7 @@ def hole_page(page):
             r = d['rect']; shapes.append(('tree', [ground(((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2))], (r.x1 - r.x0) / 2 / s)); continue
         shapes.append((k, [[ground(p) for p in ring] for ring in rs]))
     # the centre line: the book prints the slope every 50 yards along it, counted from the pin
-    tees = [sum(map(lambda q: complex(*q), r[0])) / len(r[0]) for k, r, *_ in shapes if k == 'tee']
+    tees = [sum(map(lambda q: complex(*q), r[0])) / len(r[0]) for k, r, *_ in shapes if k in ('tee', 'other tee')]  # labels by any tee box are the box's
     path = []
     for w in page.get_text('words'):
         if not re.fullmatch(r'[+\u2212-]?\d{1,2}', w[4]) or w[1] < 54 or w[3] > 366: continue
@@ -116,10 +120,42 @@ def hole_page(page):
         if any(abs(complex(*g) - t) < 22 for t in tees): continue  # a tee's own label
         if not any(inside(g, r) for k, rr, *_ in shapes if k in ('fairway', 'green') for r in rr): continue  # the tee labels sit off the fairway
         path.append(g)
-    return {'scale': s, 'north': (nx, ny), 'shapes': shapes, 'path': sorted(path, key=lambda g: -math.hypot(*g))}
+    fr = getattr(page, 'frame', None)  # what the page shows of the map: shapes reach past it, cut off any old how
+    frame = [ground(p) for p in ((fr[0], fr[1]), (fr[2], fr[1]), (fr[2], fr[3]), (fr[0], fr[3]))] if fr else None
+    return {'scale': s, 'north': (nx, ny), 'shapes': shapes, 'path': sorted(path, key=lambda g: -math.hypot(*g)), 'frame': frame}
+
+class Panel:
+    """One quarter of a US Letter sheet of a book printed four pages to a sheet (folded),
+    shifted so its top-left is (0, 0): its map then sits where a one-page book's does."""
+    def __init__(self, page, rect):
+        self.page, self.rect, self.m = page, rect, pymupdf.Matrix(1, 0, 0, 1, -rect.x0, -rect.y0)
+        self.frame = (18, 54, 288, 364)  # the map, in the panel
+    def _mv(self, v):
+        return v * self.m if isinstance(v, (pymupdf.Point, pymupdf.Rect, pymupdf.Quad)) else v
+    def get_drawings(self):
+        out = []
+        for d in self.page.get_drawings():
+            if not d['rect'].intersects(self.rect): continue
+            d = dict(d); d['rect'] = d['rect'] * self.m
+            d['items'] = [tuple(self._mv(v) for v in it) for it in d['items']]
+            out.append(d)
+        return out
+    def get_text(self, kind='text'):
+        if kind == 'words':
+            return [(w[0] - self.rect.x0, w[1] - self.rect.y0, w[2] - self.rect.x0, w[3] - self.rect.y0, *w[4:])
+                    for w in self.page.get_text('words', clip=self.rect)]
+        return self.page.get_text(kind, clip=self.rect)
 
 def read(path):
     doc = pymupdf.open(path)  # 18 holes, or 9 for a nine-hole book
+    if round(doc[0].rect.width) == 612 and round(doc[0].rect.height) == 792:  # four pages to a sheet
+        holes = {}
+        for page in doc:
+            for x0, y0 in ((0, 0), (306, 0), (0, 396), (306, 396)):
+                p = Panel(page, pymupdf.Rect(x0, y0, x0 + 306, y0 + 396))
+                m = re.search(r'HOLE (\d+) OF \d+', p.get_text())
+                if m and 'PAR' in p.get_text(): holes[int(m.group(1))] = hole_page(p)
+        return dict(sorted(holes.items()))
     return {n: hole_page(doc[4 + 2 * (n - 1)]) for n in range(1, (len(doc) - 3) // 2 + 1)}
 
 if __name__ == '__main__':
