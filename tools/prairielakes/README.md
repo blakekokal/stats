@@ -4,6 +4,9 @@ Built with no yardage book and next to nothing in OpenStreetMap (one green, the 
 boundary): every shape is traced from the zoom-19 Esri imagery. Any two nines are played
 as 18, like Grapevine (`nines: 'prairielakes'` in `js/app.js`).
 
+**Blue is now built from the owner's yardage book** (`blue/`, run `python3 prairielakes/blue/build.py`
+from `tools/`; Dec 2026). Don't rebuild it with `build.py` below, which still makes Red and White.
+
 - **Routing** from the club's course map (Red: the north-west, White: the east side and
   the lake shore, Blue: the south). `course.py` holds each nine's greens (the middle of
   each green in the imagery, found by their smooth mown turf and checked by eye), the
