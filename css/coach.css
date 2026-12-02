@@ -286,8 +286,9 @@ html:has(.cx.home), html:has(.cx.home) body, #view:has(> .cx.home) { overscroll-
 /* The bars and Past rounds scroll together under the heading ("Strokes gained · per round", the vs picker and Filter). */
 :is(.cx.fixedpage, .svdashfixed) #dsub_0 > .dash0scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
 
-/* New Round: fits the screen and doesn't scroll. */
-.cx.noscroll { height: 100%; min-height: 0; overflow: hidden; overscroll-behavior: none; }
+/* New Round: fits the screen; scrolls only when it can't fit (small screens, browser bars, the 9-or-18 choice). */
+.cx.noscroll { height: 100%; min-height: 0; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; scrollbar-width: none; }
+.cx.noscroll::-webkit-scrollbar { display: none; }
 .cx.noscroll > * { flex-shrink: 0; }
 /* No scroll bars on these lists. */
 .cx.fixedpage .scrollpane, :is(.cx.fixedpage, .svdashfixed) .dsubContent, :is(.cx.fixedpage, .svdashfixed) .dash0scroll { scrollbar-width: none; }
