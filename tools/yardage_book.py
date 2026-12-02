@@ -135,7 +135,8 @@ class Panel:
     def get_drawings(self):
         out = []
         for d in self.page.get_drawings():
-            if not d['rect'].intersects(self.rect): continue
+            r, R = d['rect'], self.rect  # (a label's leader line is a flat rect, which Rect.intersects rules out)
+            if r.x1 < R.x0 or r.x0 > R.x1 or r.y1 < R.y0 or r.y0 > R.y1: continue
             d = dict(d); d['rect'] = d['rect'] * self.m
             d['items'] = [tuple(self._mv(v) for v in it) for it in d['items']]
             out.append(d)
