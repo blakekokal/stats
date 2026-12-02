@@ -225,6 +225,19 @@ for n, h in B.items():
             for ring in rs: cv2.fillPoly(mask[k], [np.array(ring, np.int32)], 1)
         elif k == 'green' and yardage_book.inside((0, 0), gg[0]): greens[n] = mask_of([[to_px(n, q) for q in ring] for ring in gg])  # the hole's own (a page can show a neighbour's)
         elif k == 'tee': feats.append({'t': 'tee', 'px': [[to_px(n, q) for q in ring] for ring in gg], 'h': n})
+    # A set of tees the card has but the book doesn't label (Prairie Lakes' Green tees): the
+    # book's unlabelled box on the hole's line nearest that yardage, if one is within 30 yd.
+    cen = lambda gg: sum(complex(*q) for q in gg[0]) / len(gg[0])
+    own_ = [cen(gg) for k, gg, *_ in h['shapes'] if k == 'tee']
+    if own_:
+        u_ = max(own_, key=abs); u_ /= abs(u_)
+        spare = [(abs(cen(gg)), gg) for k, gg, *_ in h['shapes'] if k == 'other tee' and abs((cen(gg) * u_.conjugate()).imag) < 40]
+        for t_ in TEES:
+            want = t_['yards'][n - 1]
+            if any(abs(abs(z) - want) < 15 for z in own_) or not spare: continue
+            d_, gg = min(spare, key=lambda q: abs(q[0] - want))
+            if abs(d_ - want) < 30:
+                feats.append({'t': 'tee', 'px': [[to_px(n, q) for q in ring] for ring in gg], 'h': n}); own_.append(cen(gg))
 # each bunker and green on its own, by up to 3 m
 def snap(mk, score, gain=0.05, least=0):
     ys, xs = np.nonzero(mk)

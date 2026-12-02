@@ -90,7 +90,9 @@ def hole_page(page):
         return ((vx * ex + vy * ey) / s, (vx * nx + vy * ny) / s)
     dots = [ctr(d['rect']) for d in dr if d['type'] == 'f' and d.get('fill') and near(d['fill'], dark) and len(d['items']) == 4 and d['rect'].width < 3]
     dots += [(q.x, q.y) for d in dr if d['type'] == 's' and d.get('color') and near(d['color'], dark) and len(d['items']) == 1
-             and d['items'][0][0] == 'l' and d['rect'].y0 > 200 for q in d['items'][0][1:3]]  # label leader lines end on the boxes
+             and d['items'][0][0] == 'l' and (d['rect'].y0 > 200 or getattr(page, 'frame', None) and d['rect'].y0 > 54
+                 and math.dist(((d['rect'].x0 + d['rect'].x1) / 2, d['rect'].y0), (ax, ay)) > 20)  # a folded book labels tees up top too (not the north arrow)
+             for q in d['items'][0][1:3]]  # label leader lines end on the boxes
     small = lambda d: len(d['items']) <= 5 or max(d['rect'].width, d['rect'].height) / s < 35  # tee boxes: rectangles, or small shapes
     boxes = [d for d in dr if d['type'] in ('f', 'fs') and kind(d.get('fill')) == 'fairway' and small(d)]
     dots = [q for q in dots if math.dist(q, (cx, cy)) / s > 50]  # not the front/middle/back marks on the green
