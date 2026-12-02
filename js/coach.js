@@ -681,6 +681,7 @@ export function renderLogin(view) {
 // ---------- what's new ----------
 
 const CHANGES = [
+  ['1.85.1', ['New Round: scrolls down to Start when the page doesn’t fit the screen']],
   ['1.85.0', ['New course: Walnut Creek Country Club – Pecan (Mansfield)']],
   ['1.84.0', ['New course: Trophy Club Country Club – Hogan (Trophy Club)']],
   ['1.83.0', ['New course: Hidden Creek Golf Club (Burleson)']],
