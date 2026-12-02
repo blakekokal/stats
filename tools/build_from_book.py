@@ -156,7 +156,8 @@ for n, h in B.items():
         key = {'bunker': 'bunker', 'water': 'dark'}.get(k)
         if not key: continue
         ring = gg[0]; xs_ = [q[0] for q in ring]; ys_ = [q[1] for q in ring]
-        gx_, gy_ = np.meshgrid(np.arange(min(xs_), max(xs_), 0.7), np.arange(min(ys_), max(ys_), 0.7))
+        st_ = max(0.7, math.sqrt((max(xs_) - min(xs_)) * (max(ys_) - min(ys_)) / 20000))  # a big lake: a coarser grid, or memory runs out
+        gx_, gy_ = np.meshgrid(np.arange(min(xs_), max(xs_), st_), np.arange(min(ys_), max(ys_), st_))
         gx_, gy_ = gx_.ravel(), gy_.ravel()
         ok_ = shapely.contains_xy(Polygon(ring).buffer(0), gx_, gy_)
         for q in gg[1:] + (land[n] if k == 'water' else []):  # not in a hole in the shape (an island green in a pond)
@@ -211,12 +212,18 @@ for n, h in B.items():
         if any(k == dk and yardage_book.inside(dq, [to_px(n, q) for q in gg[0]]) for dk, dq in drops): continue
         if k == 'tree':
             x, y = to_px(n, gg[0]); cv2.circle(mask['treezone'], (int(x), int(y)), int(r[0] * YP + pxm(2)), 1, -1)
+        elif k == 'water' and h.get('frame'):  # every page's water, but only the part the page shows
+            w_ = Polygon(gg[0], [q for q in gg[1:] if len(q) >= 3]).buffer(0).intersection(Polygon(h['frame']))
+            for g_ in getattr(w_, 'geoms', [w_]):
+                if g_.is_empty or g_.geom_type != 'Polygon': continue
+                cv2.fillPoly(mask['water'], [np.array([to_px(n, q) for q in g_.exterior.coords], np.int32)], 1)
+                for q in g_.interiors: cv2.fillPoly(mask['water'], [np.array([to_px(n, c) for c in q.coords], np.int32)], 0)
         elif k in mask:
             rs = [[to_px(n, q) for q in ring] for ring in gg]
             cx_ = sum(q[0] for q in rs[0]) / len(rs[0]); cy_ = sum(q[1] for q in rs[0]) / len(rs[0])
             if nearest((cx_, cy_)) != n: continue
             for ring in rs: cv2.fillPoly(mask[k], [np.array(ring, np.int32)], 1)
-        elif k == 'green': greens[n] = mask_of([[to_px(n, q) for q in ring] for ring in gg])
+        elif k == 'green' and yardage_book.inside((0, 0), gg[0]): greens[n] = mask_of([[to_px(n, q) for q in ring] for ring in gg])  # the hole's own (a page can show a neighbour's)
         elif k == 'tee': feats.append({'t': 'tee', 'px': [[to_px(n, q) for q in ring] for ring in gg], 'h': n})
 # each bunker and green on its own, by up to 3 m
 def snap(mk, score, gain=0.05, least=0):
@@ -233,13 +240,17 @@ for i in range(1, k_):
     def sc(ys, xs, dx, dy, s_=sand_s): yy, xx = np.clip(ys + dy, 0, s_.shape[0] - 1), np.clip(xs + dx, 0, s_.shape[1] - 1); return s_[yy, xx].mean()
     sub, dx, dy = snap(sub, sc); moved.append(math.hypot(dx, dy) * M)
     bunk[y - P:y + hh + P, x - P:x + w + P] |= sub
-print('bunkers moved on their own: median %.1f m, max %.1f m' % (np.median(moved), max(moved)))
+if moved: print('bunkers moved on their own: median %.1f m, max %.1f m' % (np.median(moved), max(moved)))
 for n, gm in greens.items():
     ring_ = cv2.dilate(gm, disk(pxm(3))) - gm; ry, rx = np.nonzero(ring_)
     def sc(ys, xs, dx, dy): return inside(turf, ys, xs, dx, dy) - inside(turf, ry, rx, dx, dy)
     g2, dx, dy = snap(gm, sc, 0.1, 0.3); g2[bunk > 0] = 0  # only where the green clearly stands out
     if dx or dy: print('green', n, 'moved %.1f m' % (math.hypot(dx, dy) * M))
     feats.append({'t': 'green', 'px': max(rings(g2, 50, 0.3), key=lambda p: cv2.contourArea(np.array(p[0], np.float32))), 'h': n})
+if getattr(C, 'WATER_ON_DARK', False):  # the book's lakes run past what it shows (Prairie Lakes): keep its water only on smooth dark water in the imagery
+    wet = cv2.morphologyEx(((Lb < 40) & (tex < 0.9)).astype(np.uint8), cv2.MORPH_OPEN, disk(pxm(1.5)))
+    wet = cv2.morphologyEx(wet, cv2.MORPH_CLOSE, disk(pxm(2)))
+    mask['water'] &= wet
 water = (mask['water'] > 0) & ~(bunk > 0) & ~(sum(greens.values(), np.zeros((H, W), np.uint8)) > 0)  # an island green is not water
 trees = canopy & (mask['treezone'] > 0) & ~(cv2.dilate(mask['water'], disk(pxm(1.5))) > 0) & ~(bunk > 0)
 fair = (mask['fairway'] > 0) & ~(bunk > 0)
@@ -260,7 +271,13 @@ for n, h in B.items():
     tees = [sum(complex(*p) for p in gg[0]) / len(gg[0]) for k, gg, *_ in h['shapes'] if k == 'tee']
     back = max(tees, key=abs)
     mid = [gg for gg in h['path'] if abs(complex(*gg)) < abs(back) - 25] if PAR[n - 1] > 3 else []
-    line = simplify([(back.real, back.imag)] + mid + [(0.0, 0.0)], 6)
+    pts_ = [(back.real, back.imag)] + sorted(mid, key=lambda g: -math.hypot(*g)) + [(0.0, 0.0)]
+    while len(pts_) > 2:  # a label that isn't on the centre line (a neighbour's, a tee's) sits well off its neighbours' chord
+        off = [seg_d(pts_[i], pts_[i - 1], pts_[i + 1]) for i in range(1, len(pts_) - 1)]
+        i = max(range(len(off)), key=off.__getitem__)
+        if off[i] < 12: break
+        del pts_[i + 1]
+    line = simplify(pts_, 6)
     line = [ll(*to_px(n, p)) for p in line]
     holes.append({'n': n, 'par': PAR[n - 1], 'hcp': HCP[n - 1], 'line': line, 'tee': line[0], 'pin': line[-1]})
 res = {'id': C.ID, 'name': C.NAME, 'location': C.LOCATION, 'tees': TEES, 'holes': holes,
