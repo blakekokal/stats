@@ -705,6 +705,9 @@ export function renderHole(view, n) {
   if (scouting) { try { bagFor = JSON.parse(sessionStorage.getItem('gs:scoutBag') || 'null'); } catch { bagFor = null; } }
   if (coachEditing) fetchBagOf(wi0.studentId).then(clubs => { bagFor = { id: wi0.studentId, name: wi0.name, clubs }; }, () => {});
   const bag = () => { const b = ((bagFor ? bagFor.clubs : sync.bag) || []).filter(c => c && c.name); return b.length ? b : DEFAULT_BAG; };
+  // While playing, the bag always ends with a putter, so a putt from off the
+  // green (fringe, a tight lie) can be recorded with it.
+  const playBag = () => { const b = bag(); return b.some(c => /^putt/i.test(c.name)) ? b : [...b, { name: 'Putter' }]; };
   const SWINGS = [['full', 'Full'], ['3/4', '¾'], ['1/2', '½'], ['punch', 'Punch'], ['recovery', 'Recovery']];
   let pickedClub = null;
   function autoClub() {
@@ -1203,7 +1206,7 @@ export function renderHole(view, n) {
       scouting && sync.user ? h('button', { class: 'bagwho', onclick: openBagSearch }, h('span', {}, icEl('user')), h('b', {}, bagFor ? `${bagFor.name}’s bag` : sync.name ? `${sync.name}’s bag` : 'My bag'), h('small', {}, 'Change ›')) : null,
       h('div', { class: 'clubgrid' },
         h('button', { class: pickedClub ? '' : 'on', onclick: () => { pickedClub = null; clubPicker.hidden = true; update(); } }, h('b', {}, tourney ? 'None' : 'Auto'), h('small', {}, tourney ? '–' : autoClub() ? clubName(autoClub()) : '–')),
-        bag().map(c => h('button', { class: pickedClub === c.name ? 'on' : '', onclick: () => {
+        playBag().map(c => h('button', { class: pickedClub === c.name ? 'on' : '', onclick: () => {
           pickedClub = c.name; clubPicker.hidden = true;
           const y = bagYards(c.name); if (y) snapTo(y); // the crosshair jumps to that club's distance
           update();
@@ -1287,7 +1290,7 @@ export function renderHole(view, n) {
       h('div', { class: 'clubhead' }, h('strong', {}, gps ? [icEl('pin'), ' '] : '', `Shot ${shots.length ? strokeNo(shots, shots.length - 1) : 1} · ${Math.round(yards(from, at))} yds`), h('button', { class: 'x', onclick: () => { shotConfirm.hidden = true; } }, '✕')),
       gps ? h('small', { class: 'muted' }, `Finishing where you are standing (${LIE_TAG[lieOn(at, course.features)] || ''}, GPS ±${Math.round(gpsFix.acc * YD_PER_M)} yd)`) : null,
       h('small', { class: 'muted' }, club ? `Club: ${clubName(club)}` : 'Which club did you hit?'),
-      h('div', { class: 'clubgrid' }, bag().map(c => h('button', { class: club === c.name ? 'on' : '', onclick: () => { club = c.name; draw(); } },
+      h('div', { class: 'clubgrid' }, playBag().map(c => h('button', { class: club === c.name ? 'on' : '', onclick: () => { club = c.name; draw(); } },
         h('b', {}, clubShort(c.name)), h('small', {}, clubYd(c) ? `${clubYd(c)}` : '')))),
       h('div', { class: 'swings' }, SWINGS.map(([k, label]) => h('button', { class: swing === k ? 'on' : '', onclick: () => { swing = k; draw(); } }, label))),
       lostHere ? h('button', { class: 'lostball lostlast', title: 'The ball already marked was lost or unplayable: add the penalty there without a stroke', onclick: () => { shotConfirm.hidden = true; pickedClub = null; openPenalty(shots.slice(0, -1), 'penalty', shots[shots.length - 1].pos); } },

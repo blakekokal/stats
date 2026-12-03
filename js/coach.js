@@ -681,6 +681,7 @@ export function renderLogin(view) {
 // ---------- what's new ----------
 
 const CHANGES = [
+  ['1.85.5', ['Putter is in the bag when recording a shot, for putts from off the green']],
   ['1.85.4', ['Prairie Lakes Blue: tees match the club’s card (Blue, White, Red, Green; no Black), each playing from its own tee box']],
   ['1.85.3', ['Prairie Lakes Blue: every hole has its forward tee boxes, so Red, Black and White play from their own tees']],
   ['1.85.2', ['Prairie Lakes Blue: greens, fairways, tees and hole lines redone from the yardage book']],
