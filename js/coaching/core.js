@@ -39,7 +39,7 @@ const enterHooks = {}, backHooks = {};
 export function onEnter(id, fn) { enterHooks[id] = fn; }
 /** Custom Back behaviour for pageId. Return false to fall through to the default target. */
 export function onBack(id, fn) { backHooks[id] = fn; }
-export const COACH_SITE = 'bkgstats.com';
+export const COACH_SITE = 'fossgolf.com';
 export function activePageId() {
   const page = document.querySelector('.coachroot .page.active');
   return page ? page.id : '';
