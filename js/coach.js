@@ -681,6 +681,7 @@ export function renderLogin(view) {
 // ---------- what's new ----------
 
 const CHANGES = [
+  ['1.85.7', ['Back to BKG Stats at bkgstats.com']],
   ['1.85.6', ['The app is now called Foss Golf, at fossgolf.com']],
   ['1.85.5', ['Putter is in the bag when recording a shot, for putts from off the green']],
   ['1.85.4', ['Prairie Lakes Blue: tees match the club’s card (Blue, White, Red, Green; no Black), each playing from its own tee box']],
