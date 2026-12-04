@@ -681,6 +681,7 @@ export function renderLogin(view) {
 // ---------- what's new ----------
 
 const CHANGES = [
+  ['1.85.9', ['The app is now called Foss Golf']],
   ['1.85.8', ['Running at blakekokal.github.io/stats while bkgstats.com is set up']],
   ['1.85.7', ['Back to BKG Stats at bkgstats.com']],
   ['1.85.6', ['The app is now called Foss Golf, at fossgolf.com']],
