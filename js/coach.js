@@ -681,6 +681,7 @@ export function renderLogin(view) {
 // ---------- what's new ----------
 
 const CHANGES = [
+  ['1.85.11', ['Prairie Lakes White: tee boxes and greens moved to where they really are']],
   ['1.85.10', ['The app is now called F.O.S.S. GOLF']],
   ['1.85.9', ['The app is now called Foss Golf']],
   ['1.85.8', ['Running at blakekokal.github.io/stats while bkgstats.com is set up']],

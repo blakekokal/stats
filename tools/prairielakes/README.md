@@ -7,6 +7,12 @@ as 18, like Grapevine (`nines: 'prairielakes'` in `js/app.js`).
 **Blue is now built from the owner's yardage book** (`blue/`, run `python3 prairielakes/blue/build.py`
 from `tools/`; Dec 2026). Don't rebuild it with `build.py` below, which still makes Red and White.
 
+**White's tees and greens were placed by hand (Dec 2026)** in `data/prairielakes-white.json`: each tee box is
+a plain 12 x 7 m box at the middle of a tee found on Apple's golf map (no shapes copied), except
+#2's back tee and #7's three back tees, from the lidar tee pads; the greens are the earlier outlines moved onto
+the greens' middles (#5's was drawn in the wrong place: now a plain oval). `teeAt` from `assign_tees.py`.
+Rebuilding White with `build.py` would undo this.
+
 - **Routing** from the club's course map (Red: the north-west, White: the east side and
   the lake shore, Blue: the south). `course.py` holds each nine's greens (the middle of
   each green in the imagery, found by their smooth mown turf and checked by eye), the
