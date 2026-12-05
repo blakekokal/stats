@@ -190,6 +190,7 @@ export function renderHome(view) {
 
 // GPS Scouting uses the same page with just the course and tee box: nothing is saved.
 export function renderNewRound(view, { scout = false } = {}) {
+  if (!scout && needLogin(view)) return; // a round needs an account; GPS Overview and Yardage Books don't
   const name = h('input', { placeholder: 'Player Name', value: actingAs() ? actingAs().name : sync.user ? sync.name : '' });
   const level = h('select', { class: 'bigsel', style: 'flex:1;', 'aria-label': 'Compare to' }, LEVELS.map(l => levelOpt(l, profileLevel())));
   const date = h('input', { type: 'date', value: today(), style: 'flex:1;' });
@@ -681,6 +682,7 @@ export function renderLogin(view) {
 // ---------- what's new ----------
 
 const CHANGES = [
+  ['1.85.12', ['New Round needs an account (GPS Overview and Yardage Books don\u2019t)']],
   ['1.85.11', ['Prairie Lakes White: tee boxes and greens moved to where they really are']],
   ['1.85.10', ['The app is now called F.O.S.S. GOLF']],
   ['1.85.9', ['The app is now called Foss Golf']],
