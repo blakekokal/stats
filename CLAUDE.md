@@ -69,6 +69,14 @@ of each green in the imagery); see `tools/sherrillpark2` as the model.
 - Before rebuilding a course that's live, read its published edits
   (`course_edits` in Supabase, readable with the anon key) and start from them,
   so the owner's edits aren't lost; a new `builtAt` then sets the old ones aside.
+- **Tee boxes come from Apple's golf map** (owner's decision, Dec 2026; Apple is used for tees only:
+  greens, fairways and the rest stay our own, lies are read live from Apple in the app). The tool is in
+  the native app's repo on the owner's Mac (it needs MapKit): from `~/golfapp`,
+  `python3 tools/apple_tees/apple_tees.py GolfApp/Resources/Courses/<id>.json --write --others <next-door courses>`.
+  It snaps Apple's standard map, finds the light-green tee blobs, gives each to the hole it sits behind at a
+  card-fitting distance, keeps boxes Apple lacks, restarts the hole line at the back box and sets `teeAt`.
+  Put the same file in `data/` here (the app and the site keep separate copies of every course file).
+  First used on Prairie Lakes White.
 - Every course gets its OB boundary (the course-wide OB: a big area with the
   course cut out). `tools/add_ob.py` makes it from the OpenStreetMap course
   boundary; the owner can also trace it in the hole editor (Draw new boundary
