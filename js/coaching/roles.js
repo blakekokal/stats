@@ -221,7 +221,7 @@ async function sendCoachRequestEmail(displayName, requesterEmail) {
           to_email:    _ADMIN_EMAIL,
           from_name:   displayName,
           from_email:  requesterEmail,
-          message:     displayName + ' (' + requesterEmail + ') has requested coach access to Blake Kokal Golf. Open the app → Coaching → Home to approve or deny.'
+          message:     displayName + ' (' + requesterEmail + ') has requested coach access to F.O.S.S. GOLF. Open the app → Coaching → Home to approve or deny.'
         }
       })
     });

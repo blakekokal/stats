@@ -145,7 +145,7 @@ export function renderHome(view) {
   if (isAdmin) countNewCourseRequests().then(n => { if (n) { gearBtn.setAttribute('aria-label', `Settings (${n} new course request${n > 1 ? 's' : ''})`); gearBtn.append(h('span', { class: 'reqdot' })); } });
   const brand = h('div', { class: 'homebrand' });
   // One line, between the ? and the search / settings buttons; version and the player's name under it.
-  brand.innerHTML = `<div class="hometitle">Blake Kokal Golf</div><div class="homesub"><span class="wn" style="color:#606060;font-weight:700;cursor:pointer;">v${VERSION}</span><span class="wn" style="color:#44b8f0;font-weight:600;cursor:pointer;">&#x2190; What's new</span></div>`;
+  brand.innerHTML = `<div class="hometitle">F.O.S.S. GOLF</div><div class="homesub"><span class="wn" style="color:#606060;font-weight:700;cursor:pointer;">v${VERSION}</span><span class="wn" style="color:#44b8f0;font-weight:600;cursor:pointer;">&#x2190; What's new</span></div>`;
   brand.querySelectorAll('.wn').forEach(el => el.addEventListener('click', () => { location.hash = '#/whatsnew'; }));
   // Using the app as a student: their account's Settings and the coach's Coaching aren't part of it.
   if (actingAs()) gearBtn.style.visibility = 'hidden';
@@ -681,6 +681,11 @@ export function renderLogin(view) {
 // ---------- what's new ----------
 
 const CHANGES = [
+  ['1.85.10', ['The app is now called F.O.S.S. GOLF']],
+  ['1.85.9', ['The app is now called Foss Golf']],
+  ['1.85.8', ['Running at blakekokal.github.io/stats while bkgstats.com is set up']],
+  ['1.85.7', ['Back to BKG Stats at bkgstats.com']],
+  ['1.85.6', ['The app is now called Foss Golf, at fossgolf.com']],
   ['1.85.5', ['Putter is in the bag when recording a shot, for putts from off the green']],
   ['1.85.4', ['Prairie Lakes Blue: tees match the club’s card (Blue, White, Red, Green; no Black), each playing from its own tee box']],
   ['1.85.3', ['Prairie Lakes Blue: every hole has its forward tee boxes, so Red, Black and White play from their own tees']],
