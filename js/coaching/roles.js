@@ -5,6 +5,7 @@ import { checkCoachingStudentNotifications } from './student-side.js';
 import { checkCoachNotifications } from './students.js';
 import { _sb } from './core.js';
 import { ic } from '../icons.js';
+import { emailOwner } from '../owner-email.js';
 
 // ═══════════════════════════════════════════════════════════════
 // END PERFORMANCE ANALYSIS ENGINE
@@ -133,16 +134,7 @@ export async function sendCoachRequest() {
 //   CREATE POLICY "Users read own" ON coach_requests FOR SELECT USING (auth.uid() = user_id OR EXISTS (SELECT 1 FROM profiles WHERE id = auth.uid() AND is_admin = true));
 //   CREATE POLICY "Admin update" ON coach_requests FOR UPDATE USING (EXISTS (SELECT 1 FROM profiles WHERE id = auth.uid() AND is_admin = true));
 //
-// Email via EmailJS (emailjs.com — free, 200 emails/month):
-//   1. Sign up at emailjs.com
-//   2. Add a Gmail service, create a template with variables:
-//      {{from_name}}, {{from_email}}, {{to_email}}
-//   3. Fill in the three constants below.
-
-var _EMAILJS_SERVICE_ID  = 'service_vvxabqr';
-var _EMAILJS_TEMPLATE_ID = 'template_c94gslr';
-var _EMAILJS_PUBLIC_KEY  = '34VMCknAGDtqpdd0c';
-var _ADMIN_EMAIL         = 'blakekokal@gmail.com';
+// The owner gets an email for each request (js/owner-email.js).
 
 async function requestCoachRole() {
   if (!S.currentUser) return;
@@ -206,26 +198,9 @@ async function submitCoachRequest() {
   }
 }
 
-async function sendCoachRequestEmail(displayName, requesterEmail) {
-  // Skip if EmailJS not configured
-  if (_EMAILJS_SERVICE_ID === 'YOUR_SERVICE_ID') return;
-  try {
-    await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        service_id:  _EMAILJS_SERVICE_ID,
-        template_id: _EMAILJS_TEMPLATE_ID,
-        user_id:     _EMAILJS_PUBLIC_KEY,
-        template_params: {
-          to_email:    _ADMIN_EMAIL,
-          from_name:   displayName,
-          from_email:  requesterEmail,
-          message:     displayName + ' (' + requesterEmail + ') has requested coach access to F.O.S.S. GOLF. Open the app → Coaching → Home to approve or deny.'
-        }
-      })
-    });
-  } catch(e) { console.warn('Email send failed:', e); }
+function sendCoachRequestEmail(displayName, requesterEmail) {
+  return emailOwner({ fromName: displayName, fromEmail: requesterEmail, subject: 'Coach access request',
+    message: displayName + ' (' + requesterEmail + ') has requested coach access to F.O.S.S. GOLF. Open the app → Coaching → Home to approve or deny.' });
 }
 
 export async function loadCoachRequests() {

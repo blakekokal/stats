@@ -682,6 +682,7 @@ export function renderLogin(view) {
 // ---------- what's new ----------
 
 const CHANGES = [
+  ['1.85.13', ['Coaching: Add a Student is at the top of your Students list (Coaching \u203a Students)']],
   ['1.85.12', ['New Round needs an account (GPS Overview and Yardage Books don\u2019t)']],
   ['1.85.11', ['Prairie Lakes White: tee boxes and greens moved to where they really are']],
   ['1.85.10', ['The app is now called F.O.S.S. GOLF']],
