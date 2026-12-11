@@ -7,6 +7,7 @@
 // with the coaching app (same Supabase project).
 
 import { SUPABASE_URL, SUPABASE_ANON_KEY, ADMIN_EMAIL_SHA256 } from '../config.js';
+import { emailOwner } from './owner-email.js';
 
 const DOCS_KEY = 'gs:docs';
 const OWNER_KEY = 'gs:owner'; // the account the local documents belong to
@@ -194,6 +195,13 @@ export const sync = {
     const c = getClient(); if (!c) throw new Error('Accounts are unavailable right now.');
     const { data, error } = await c.auth.signUp({ email, password, options: { data: { display_name: name || email.split('@')[0] } } });
     if (error) throw error;
+    // Tell the owner about every new account. Supabase answers a sign-up for an
+    // address that already has an account with a user with no identities: not new.
+    if (data.user && (data.user.identities || []).length) {
+      const who = name || email.split('@')[0];
+      await emailOwner({ fromName: who, fromEmail: email, subject: 'New F.O.S.S. GOLF account',
+        message: `${who} (${email}) just created a F.O.S.S. GOLF account.` });
+    }
     if (!data.session) throw new Error('Account created. Confirm the email we sent you, then log in.');
     await init();
   },

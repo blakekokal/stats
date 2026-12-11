@@ -240,7 +240,7 @@ async function coachAddStudentFromCoachingPage() {
   msg.style.color = '#606060'; msg.textContent = 'Looking up code...';
 
   var { data: profile, error } = await _sb.from('profiles').select('id, display_name').eq('invite_code', code).single();
-  if (error || !profile) { msg.style.color = '#d4706e'; msg.textContent = 'No student found with that code'; return; }
+  if (error || !profile) { msg.style.color = '#d4706e'; msg.textContent = 'No student found with that code. Check it with them, or ask them to open Coaching once so it is saved.'; return; }
   if (profile.id === S.currentUser.id) { msg.style.color = '#d4706e'; msg.textContent = 'Cannot add yourself'; return; }
 
   var { data: existing } = await _sb.from('coach_students').select('id').eq('coach_id', S.currentUser.id).eq('student_id', profile.id);
@@ -335,7 +335,7 @@ export function drawCoachStudentList(reload) {
     return y - x || (a.student_name || '').localeCompare(b.student_name || '');
   });
   if (!students.length) {
-    el.innerHTML = '<div style="text-align:center;color:#606060;font-size:13px;padding:20px 0;">' + ((S.coachRosterData || []).length ? (activeOnly && !q ? 'No students with activity yet' : 'No students match') : 'No students yet. Add one with their invite code below.') + '</div>';
+    el.innerHTML = '<div style="text-align:center;color:#606060;font-size:13px;padding:20px 0;">' + ((S.coachRosterData || []).length ? (activeOnly && !q ? 'No students with activity yet' : 'No students match') : 'No students yet. Add one with their invite code above.') + '</div>';
     return;
   }
   el.innerHTML = students.map(function(s) {

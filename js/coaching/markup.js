@@ -176,7 +176,7 @@ export const COACHING_PAGE = `<div id="coachingCornerPage" class="page" style="j
     <div id="coachStudentsBar" class="overtop coachbar" style="flex-shrink:0;padding:14px 16px 0;">
       <button onclick="showCoachCoachingTab(4)" style="display:flex;align-items:center;justify-content:space-between;width:100%;max-width:none;height:auto;background:#222222;border-radius:12px;padding:14px 18px;margin:0;border:none;color:#ffffff;text-align:left;">
           <div><div id="coachStatStudents" style="font-size:24px;font-weight:800;color:#44b8f0;line-height:1.1;">–</div>
-          <div style="font-size:12px;color:#9a9a9a;margin-top:2px;font-weight:600;">Students</div></div>
+          <div style="font-size:12px;color:#9a9a9a;margin-top:2px;font-weight:600;">Students &middot; view or add</div></div>
           <div style="font-size:26px;color:#606060;line-height:1;">›</div>
         </button>
     </div>
@@ -374,16 +374,17 @@ export const COACHING_PAGE = `<div id="coachingCornerPage" class="page" style="j
       <!-- TAB 4: Students / Teams -->
       <div id="cctTabContent4" style="display:none;">
         <!-- Students: one list, latest activity first (search and Filter stay above it: #coachStudentSearchBar) -->
-        <div id="coachStudentList" style="margin-bottom:14px;"><div style="text-align:center;color:#606060;font-size:13px;padding:20px 0;">Loading students...</div></div>
-        <!-- Add student -->
+        <!-- Add student: above the list, so it is found without scrolling past every student -->
         <div style="background:#222222;border-radius:14px;padding:14px 16px;margin-bottom:12px;">
-          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#606060;margin-bottom:10px;">Add Student by Invite Code</div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#606060;margin-bottom:10px;">Add a Student</div>
           <div style="display:flex;gap:6px;">
             <input id="coachAddStudentCode" placeholder="Enter invite code" style="flex:1;text-transform:uppercase;letter-spacing:2px;font-family:monospace;text-align:center;height:40px;font-size:14px;">
             <button onclick="coachAddStudentFromCoachingPage()" style="width:70px;height:40px;font-size:12px;font-weight:700;background:#2d7abc;border-radius:8px;max-width:none;">ADD</button>
           </div>
+          <div style="font-size:11px;color:#9a9a9a;margin-top:6px;">Ask your student for their invite code: it's in their Coaching &rsaquo; Info.</div>
           <div id="coachAddStudentMsg" style="font-size:12px;min-height:14px;text-align:center;margin-top:6px;"></div>
         </div>
+        <div id="coachStudentList" style="margin-bottom:14px;"><div style="text-align:center;color:#606060;font-size:13px;padding:20px 0;">Loading students...</div></div>
 
         <!-- Teams: no longer shown (one list of students above); kept for the code that fills it. -->
         <div style="display:none;">
